@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Young+Serif&display=swap");
+
+/* Color variables based on the style guide */
+:root {
+  /* Primary Colors */
+  --clr-brown-800: hsl(
+    14,
+    45%,
+    36%
+  ); /* Brown 800 (Headings, Markers, Table values) */
+  --clr-rose-800: hsl(
+    332,
+    51%,
+    32%
+  ); /* Rose 800 (Preparation H4, Prep Markers) */
+
+  /* Neutral Colors */
+  --clr-white: hsl(0, 0%, 100%); /* White (Main card BG) */
+  --clr-rose-50: hsl(330, 100%, 98%); /* Rose 50 (Preparation Card BG) */
+  --clr-stone-100: hsl(30, 54%, 90%); /* Stone 100 (Dividers) */
+  --clr-stone-150: hsl(30, 18%, 87%); /* Stone 150 (Desktop Body BG) */
+  --clr-stone-600: hsl(30, 10%, 34%); /* Stone 600 (Paragraph/Body Text) */
+  --clr-stone-900: hsl(24, 5%, 18%); /* Stone 900 (H1, Bold Text) */
+
+  /* Typography */
+  --ff-serif: "Young Serif", serif;
+  --ff-sans: "Outfit", sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fs-body: 16px;
+}
+
+/* 1. Global Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--ff-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--clr-stone-600);
+  background-color: var(--clr-stone-150); /* Stone 150 for desktop background */
+  min-height: 100vh;
+}
+
+main {
+  background-color: var(--clr-white);
+  max-width: 800px;
+  margin: 6rem auto;
+  padding: 2.5rem;
+}
+
+header {
+  margin-bottom: 2.5rem;
+}
+
+header img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+main > section {
+  padding: 2rem 0;
+  border-top: 1px solid var(--clr-stone-100);
+}
+
+main > section.intro {
+  border-top: none;
+  padding-top: 0;
+}
+
+h1 {
+  font-family: var(--ff-serif);
+  font-weight: var(--fw-regular);
+  font-size: 2.5rem;
+  color: var(--clr-stone-900);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-family: var(--ff-serif);
+  font-weight: var(--fw-regular);
+  font-size: 2rem;
+  color: var(--clr-brown-800);
+  margin-bottom: 1.5rem;
+}
+
+h4 {
+  font-family: var(--ff-sans);
+  font-weight: var(--fw-bold);
+  font-size: 1.3rem;
+  color: var(--clr-rose-800);
+  margin-bottom: 1rem;
+}
+
+li strong {
+  font-weight: var(--fw-semibold);
+  color: var(--clr-stone-900);
+}
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+li {
+  padding-left: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ingredients {
+  border-top: none;
+}
+
+.ingredients ul li::marker {
+  color: var(--clr-brown-800);
+}
+
+.instructions ol {
+  list-style: none;
+}
+
+.instructions ol li {
+  counter-increment: my-counter;
+  display: flex;
+  margin-bottom: 1rem;
+  padding-left: 0;
+}
+
+.instructions ol li::before {
+  content: counter(my-counter) ".";
+  color: var(--clr-brown-800);
+  font-weight: var(--fw-semibold);
+  margin-right: 1.5rem;
+  width: 1rem;
+  flex-shrink: 0;
+}
+
+.preparation-card {
+  background-color: var(--clr-rose-50);
+  padding: 1.5rem;
+  border-radius: 0.75em;
+  margin: 0;
+  border-top: none;
+}
+
+.preparation-card ul {
+  padding-left: 1.5rem;
+}
+
+.preparation-card li {
+  margin-bottom: 0.5rem;
+}
+
+.preparation-card li:marker {
+  color: var(--clr-rose-800);
+}
+
+.nutrition table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0;
+}
+
+.nutrition table tr {
+  border-bottom: 1px solid var(--clr-stone-100);
+}
+
+.nutrition table tr:last-child {
+  border-bottom: none;
+}
+
+.nutrition table td {
+  padding: 0.75rem 2rem;
+}
+
+.nutrition table td:first-child {
+  padding-left: 2rem;
+  color: var(--clr-stone-600);
+}
+
+.attribution {
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.attribution a {
+  color: var(--clr-brown-800);
+  text-decoration: none;
+  font-weight: var(--fw-bold);
+}
+
+@media (max-width: 767px) {
+  body {
+    background-color: var(--clr-white);
+  }
+
+  main {
+    margin: 0;
+    padding: 0 15px;
+    border-radius: 0;
+    max-width: none;
+  }
+  header img {
+    border-radius: 0;
+  }
+
+  header {
+    margin-bottom: 2rem;
+  }
+}
